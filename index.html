@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050712" />
+    <meta name="description" content="Play 9 instant HTML5 browser games by SmakGames Studio — 3D PBR arcade hits, tower defense, 16-bit pixel co-op, and mobile-friendly puzzles with zero downloads." />
+    <title>SmakGames Studio — Play 9 Free Browser Games</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b1a'/%3E%3Cpolygon points='32,10 52,22 52,42 32,54 12,42 12,22' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M26 23l16 9-16 9z' fill='%23f8fafc'/%3E%3C/svg%3E"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --font-display: 'SF Pro Rounded', 'Trebuchet MS', 'Segoe UI', ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --bg-deep: #050712;
+        --bg-mid: #0b1026;
+        --surface: rgba(17, 26, 56, 0.92);
+        --surface-strong: rgba(8, 12, 28, 0.94);
+        --border: rgba(148, 163, 184, 0.26);
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --cyan: #38bdf8;
+        --violet: #a78bfa;
+        --pink: #f472b6;
+        --amber: #facc15;
+        --green: #4ade80;
+      }
+      html {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg-deep);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: var(--font-body);
+        color: var(--text);
+        background-color: var(--bg-deep);
+        background-image:
+          radial-gradient(circle at 16% 5%, rgba(56, 189, 248, 0.22) 0%, transparent 38%),
+          radial-gradient(circle at 86% 9%, rgba(244, 114, 182, 0.18) 0%, transparent 40%),
+          radial-gradient(circle at 52% 96%, rgba(167, 139, 250, 0.14) 0%, transparent 46%),
+          repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.03) 0 1px, transparent 1px 44px),
+          repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.03) 0 1px, transparent 1px 44px),
+          radial-gradient(circle at 20% 8%, #1d2858 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
+      }
+      body.player-open { overflow: hidden; }
+
+      .shell {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 26px 20px 56px;
+      }
+
+      header.topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+        padding: 16px 20px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(19, 29, 64, 0.9), rgba(9, 14, 34, 0.94));
+        border: 2px solid rgba(148, 163, 184, 0.24);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-mark {
+        width: 52px;
+        height: 52px;
+        flex: 0 0 52px;
+        border-radius: 15px;
+        background: linear-gradient(180deg, #16224a, #0b122b);
+        border: 2px solid rgba(56, 189, 248, 0.55);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 0 #050816, 0 10px 26px rgba(56, 189, 248, 0.25);
+      }
+      .logo-mark svg { width: 32px; height: 32px; }
+      .brand h1 {
+        margin: 0 0 3px;
+        font-family: var(--font-display);
+        font-size: clamp(25px, 3.2vw, 35px);
+        font-weight: 900;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 42%, #f472b6 76%, #facc15 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 0 rgba(5, 7, 18, 0.8));
+      }
+      .brand p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .seg-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(6, 10, 24, 0.92);
+        border: 1.5px solid rgba(148, 163, 184, 0.26);
+        border-radius: 15px;
+        padding: 4px;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      }
+      .seg-btn {
+        border: 1.5px solid transparent;
+        background: transparent;
+        color: #cbd5e1;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        padding: 7px 12px;
+        border-radius: 11px;
+        cursor: pointer;
+        transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+        white-space: nowrap;
+      }
+      .seg-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+      .seg-btn.active {
+        background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+        border-color: #050816;
+        color: #fff;
+        text-shadow: 0 1px 0 rgba(5, 8, 22, 0.6);
+        box-shadow: 0 3px 0 #1e3a8a, 0 6px 14px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      }
+
+      .hero-strip {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 22px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(24, 38, 82, 0.85), rgba(14, 20, 46, 0.88));
+        border: 2px solid rgba(56, 189, 248, 0.28);
+        margin-bottom: 24px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+      }
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-width: 760px;
+      }
+      .hero-copy strong {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        text-shadow: 0 2px 0 rgba(5, 7, 18, 0.55);
+      }
+      .hero-copy span {
+        font-size: 13.5px;
+        color: #dbe4f0;
+      }
+      .feature-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .feature-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #f1f5f9;
+        background: rgba(6, 10, 24, 0.82);
+        border: 1.5px solid rgba(148, 163, 184, 0.28);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+      }
+      .feature-pill svg {
+        width: 14px;
+        height: 14px;
+        color: var(--cyan);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      @media (min-width: 1021px) {
+        .grid.filter-3d {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 1020px) {
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid.filter-all .card:last-child {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        }
+        .grid.filter-all .card:last-child .thumb-wrap {
+          aspect-ratio: auto;
+          min-height: 220px;
+        }
+        .grid.filter-all .card:last-child .card-body {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 660px) {
+        .shell { padding: 18px 14px 44px; }
+        .grid { grid-template-columns: 1fr; gap: 16px; }
+        .grid.filter-all .card:last-child {
+          grid-column: auto;
+          display: flex;
+        }
+        .grid.filter-all .card:last-child .thumb-wrap {
+          aspect-ratio: 16 / 9;
+          min-height: 0;
+        }
+        .brand h1 { font-size: 24px; }
+        .hero-strip { padding: 14px 16px; }
+      }
+
+      .card {
+        position: relative;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(170deg, rgba(19, 29, 62, 0.94), rgba(10, 15, 34, 0.96));
+        border: 2px solid var(--border);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        z-index: 3;
+        background: var(--accent, #38bdf8);
+        box-shadow: 0 0 14px var(--accent, #38bdf8);
+      }
+      .card.hidden { display: none; }
+      .card:hover {
+        transform: translateY(-5px) scale(1.01);
+        border-color: color-mix(in srgb, var(--accent, #38bdf8) 88%, white 12%);
+        box-shadow:
+          0 26px 56px rgba(0, 0, 0, 0.64),
+          0 0 32px color-mix(in srgb, var(--accent, #38bdf8) 34%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      .thumb-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #080c1f;
+        cursor: pointer;
+      }
+      .thumb-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+      }
+      .thumb-wrap img.pixel { image-rendering: pixelated; }
+      .card:hover .thumb-wrap img { transform: scale(1.05); }
+      .thumb-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(8, 12, 28, 0.66) 0%, transparent 48%);
+        pointer-events: none;
+      }
+      .badge-row {
+        position: absolute;
+        top: 12px;
+        left: 10px;
+        right: 10px;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .pill {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 10.5px;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: rgba(6, 10, 24, 0.88);
+        border: 1.5px solid rgba(255, 255, 255, 0.24);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(8px);
+      }
+      .pill-pbr3d { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.55); }
+      .pill-coop2p { color: #f9a8d4; border-color: rgba(244, 114, 182, 0.55); }
+      .pill-duel2p { color: #fde047; border-color: rgba(250, 204, 21, 0.55); }
+      .pill-idle { color: #86efac; border-color: rgba(74, 222, 128, 0.55); }
+      .pill-td { color: #67e8f9; border-color: rgba(0, 229, 255, 0.55); }
+      .pill-age { color: #f1f5f9; border-color: rgba(226, 232, 240, 0.35); }
+
+      .hover-play {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(5, 7, 18, 0.28);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+      }
+      .card:hover .hover-play { opacity: 1; }
+      .hover-play-ring {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #22c55e, #15803d);
+        border: 2.5px solid #050816;
+        color: #fff;
+        box-shadow: 0 4px 0 #14532d, 0 10px 30px rgba(0, 0, 0, 0.6);
+        transform: scale(0.9);
+        transition: transform 0.2s ease;
+      }
+      .card:hover .hover-play-ring { transform: scale(1); }
+      .hover-play-ring svg { width: 25px; height: 25px; margin-left: 2px; filter: drop-shadow(0 2px 0 rgba(5, 8, 22, 0.55)); }
+
+      .card-body {
+        padding: 16px 17px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+      }
+      .card-desc {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.48;
+        color: #d8e1ee;
+        flex: 1;
+      }
+      .controls-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #cbd5e1;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: rgba(6, 10, 24, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+      }
+      .controls-hint svg { width: 14px; height: 14px; flex: 0 0 14px; color: var(--accent, var(--cyan)); }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 4px;
+        padding-bottom: 5px;
+      }
+      .play-btn {
+        position: relative;
+        overflow: hidden;
+        flex: 1;
+        min-height: 48px;
+        border: 2.5px solid #050816;
+        border-radius: 14px;
+        padding: 0 16px;
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 2px 0 rgba(4, 7, 20, 0.65);
+        background: linear-gradient(180deg, #22c55e 0%, #16a34a 62%, #15803d 100%);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow:
+          0 5px 0 #14532d,
+          0 12px 24px rgba(34, 197, 94, 0.36),
+          inset 0 2px 0 rgba(255, 255, 255, 0.45);
+        transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .play-btn::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 4px;
+        right: 4px;
+        height: 46%;
+        border-radius: 10px 10px 16px 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.06) 100%);
+        pointer-events: none;
+      }
+      .play-btn:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+        box-shadow:
+          0 6px 0 #14532d,
+          0 16px 28px rgba(74, 222, 128, 0.44),
+          inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      }
+      .play-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #14532d,
+          0 4px 12px rgba(34, 197, 94, 0.3),
+          inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      }
+      .play-btn svg {
+        width: 16px;
+        height: 16px;
+        filter: drop-shadow(0 2px 0 rgba(4, 7, 20, 0.55));
+      }
+
+      .direct-btn {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 13px;
+        border: 2.5px solid #050816;
+        background: linear-gradient(180deg, rgba(30, 41, 82, 0.96), rgba(15, 23, 48, 0.98));
+        color: #e2e8f0;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #090e22, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .direct-btn:hover {
+        color: #fff;
+        background: linear-gradient(180deg, rgba(45, 62, 120, 0.98), rgba(24, 36, 76, 0.98));
+        transform: translateY(-1px);
+      }
+      .direct-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #090e22;
+      }
+      .direct-btn svg { width: 17px; height: 17px; }
+
+      footer.site-footer {
+        margin-top: 38px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      /* Fullscreen Embedded Player Overlay */
+      .player-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        background: #040610;
+      }
+      .player-overlay.open { display: flex; }
+
+      .player-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(8, 12, 28, 0.96);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        min-height: 54px;
+      }
+      .player-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .player-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--cyan);
+        flex: 0 0 10px;
+      }
+      .player-title {
+        font-size: 14.5px;
+        font-weight: 900;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .switcher-strip {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px 2px;
+      }
+      .switcher-strip::-webkit-scrollbar { display: none; }
+      .switch-pill {
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(15, 23, 48, 0.85);
+        color: #cbd5e1;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 6px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      }
+      @media (min-width: 821px) {
+        .player-title-wrap { display: none; }
+      }
+      .switch-pill:hover { color: #fff; border-color: rgba(148, 163, 184, 0.5); }
+      .switch-pill.active {
+        background: linear-gradient(135deg, #00c2ff, #6366f1);
+        border-color: transparent;
+        color: #fff;
+      }
+
+      .player-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+      }
+      .icon-btn {
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        background: rgba(15, 23, 48, 0.9);
+        color: #e2e8f0;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        height: 36px;
+        padding: 0 11px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.16s ease, border-color 0.16s ease;
+      }
+      .icon-btn:hover { background: rgba(30, 41, 82, 0.95); border-color: rgba(56, 189, 248, 0.65); }
+      .icon-btn.close-btn { background: rgba(225, 29, 72, 0.22); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+      .icon-btn.close-btn:hover { background: rgba(225, 29, 72, 0.42); color: #fff; }
+      .icon-btn svg { width: 15px; height: 15px; }
+
+      .player-stage {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        background: #02040a;
+      }
+      .player-iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #02040a;
+      }
+      .player-loader {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #050712;
+        color: #cbd5e1;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .player-loader.hidden { opacity: 0; }
+      .spinner {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(56, 189, 248, 0.2);
+        border-top-color: var(--cyan);
+        animation: spin 0.75s linear infinite;
+        margin: 0 auto 12px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      @media (max-width: 820px) {
+        .switcher-strip { display: none; }
+        .player-title-wrap { flex: 1; }
+        .icon-btn .btn-label { display: none; }
+        .icon-btn { padding: 0 9px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+              </defs>
+              <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="url(#sg)" stroke-width="5" stroke-linejoin="round" />
+              <path d="M26 21l18 11-18 11V21z" fill="#f8fafc" />
+            </svg>
+          </div>
+          <div>
+            <h1>SmakGames Studio</h1>
+            <p data-i18n="subtitle">9 Instant HTML5 Browser Games · 3D PBR, TD &amp; 16-Bit Pixel</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <nav class="seg-bar" aria-label="Category filter">
+            <button class="seg-btn active" type="button" data-filter="all" data-i18n="filterAll">All (9)</button>
+            <button class="seg-btn" type="button" data-filter="3d" data-i18n="filter3d">3D Games (5)</button>
+            <button class="seg-btn" type="button" data-filter="coop" data-i18n="filterCoop">Arcade, Co-op &amp; TD (4)</button>
+          </nav>
+
+          <nav class="seg-bar" aria-label="Language switch">
+            <button class="seg-btn" type="button" data-lang="ru">RU</button>
+            <button class="seg-btn" type="button" data-lang="en">EN</button>
+            <button class="seg-btn" type="button" data-lang="tr">TR</button>
+            <button class="seg-btn" type="button" data-lang="es">ES</button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <strong data-i18n="heroTitle">Click any game to play instantly in fullscreen</strong>
+          <span data-i18n="heroDesc">Handcrafted WebGL 3D arenas, couch 2-player classics, and relaxing ASMR puzzles — desktop and mobile ready.</span>
+        </div>
+        <div class="feature-pills">
+          <span class="feature-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="pillInstant">Instant Launch</span>
+          </span>
+          <span class="feature-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span data-i18n="pillMobile">PC &amp; Mobile</span>
+          </span>
+          <span class="feature-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="pillLangs">4 Languages</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="grid filter-all" id="games-grid">
+
+        <article class="card" data-slug="ember-frost-coop" data-group="coop" style="--accent:#ff6b2b">
+          <div class="thumb-wrap" data-launch="ember-frost-coop">
+            <img class="" src="./art/ember-frost-coop.jpg" alt="Ember & Frost Co-op" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-coop2p" data-badge="coop2p"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Ember & Frost Co-op</h2>
+            </div>
+            <p class="card-desc" data-desc>Handcrafted 16-bit co-op puzzle platformer for 2 players on one screen or solo!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>2P: WAD / Arrows · 1P: Tab</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="ember-frost-coop">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/ember-frost-coop/?lang=en" data-direct="ember-frost-coop" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="pixel-duel-2p" data-group="coop" style="--accent:#facc15">
+          <div class="thumb-wrap" data-launch="pixel-duel-2p">
+            <img class="" src="./art/pixel-duel-2p.jpg" alt="Pixel Duel Chaos 2P" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-duel2p" data-badge="duel2p"></span>
+              <span class="pill pill-age">6+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Pixel Duel Chaos 2P</h2>
+            </div>
+            <p class="card-desc" data-desc>Hilarious 16-bit 2-player couch-party arena with 6 wild maps, 8 crazy weapons & slow-mo K.O.!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>P1: WAD+F/G · P2: Arrows+K/L</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="pixel-duel-2p">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/pixel-duel-2p/?lang=en" data-direct="pixel-duel-2p" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="craft-island-rush" data-group="coop" style="--accent:#4ade80">
+          <div class="thumb-wrap" data-launch="craft-island-rush">
+            <img class="" src="./art/craft-island-rush.jpg" alt="Craft Island Rush" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-idle" data-badge="idle"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Craft Island Rush</h2>
+            </div>
+            <p class="card-desc" data-desc>Chop, mine, stack loot on your back, build factories, hire helper bots & conquer 5 islands!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>WASD / Mouse · 1-finger touch</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="craft-island-rush">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/craft-island-rush/?lang=en" data-direct="craft-island-rush" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="neon-drift-3d" data-group="3d" style="--accent:#00f5ff">
+          <div class="thumb-wrap" data-launch="neon-drift-3d">
+            <img class="" src="./art/neon-drift-3d.jpg" alt="Neon Drift Rush 3D" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-pbr3d" data-badge="pbr3d"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Neon Drift Rush 3D</h2>
+            </div>
+            <p class="card-desc" data-desc>Sculpted 3D supercars, HDR neon bloom, wet Tokyo skyway drifting & Burnout Nitro Smash!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>A/D drift · Space nitro</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="neon-drift-3d">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/neon-drift-3d/?lang=en" data-direct="neon-drift-3d" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="void-hole-3d" data-group="3d" style="--accent:#a78bfa">
+          <div class="thumb-wrap" data-launch="void-hole-3d">
+            <img class="" src="./art/void-hole-3d.jpg" alt="Void Hole 3D" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-pbr3d" data-badge="pbr3d"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Void Hole 3D</h2>
+            </div>
+            <p class="card-desc" data-desc>Swallow a living 3D miniature city — 24 moving cars, 32 citizens, skyscrapers & rival holes!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>WASD / Mouse · 1-finger touch</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="void-hole-3d">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/void-hole-3d/?lang=en" data-direct="void-hole-3d" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="cyber-survivor-3d" data-group="3d" style="--accent:#38bdf8">
+          <div class="thumb-wrap" data-launch="cyber-survivor-3d">
+            <img class="" src="./art/cyber-survivor-3d.jpg" alt="Cyber Survivor 3D" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-pbr3d" data-badge="pbr3d"></span>
+              <span class="pill pill-age">6+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Cyber Survivor 3D</h2>
+            </div>
+            <p class="card-desc" data-desc>HDR neon 3D roguelite survivor: 4 mecha heroes, 6 3D weapons, Dreadnought Boss & upgrade cards!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>WASD · Space dash (auto-fire)</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="cyber-survivor-3d">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/cyber-survivor-3d/?lang=en" data-direct="cyber-survivor-3d" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="hexa-merge-rush" data-group="3d" style="--accent:#f472b6">
+          <div class="thumb-wrap" data-launch="hexa-merge-rush">
+            <img class="" src="./art/hexa-merge-rush.jpg" alt="Hexa Stack 3D" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-pbr3d" data-badge="pbr3d"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Hexa Stack 3D</h2>
+            </div>
+            <p class="card-desc" data-desc>Tactile 3D PBR ASMR hex puzzle with 180° tile flips, Fever ×2 mode, Rainbow Wilds & 100 levels!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>Drag stacks · H/S/R boosters</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="hexa-merge-rush">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/hexa-merge-rush/?lang=en" data-direct="hexa-merge-rush" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="cosmic-drop-3d" data-group="3d" style="--accent:#a855f7">
+          <div class="thumb-wrap" data-launch="cosmic-drop-3d">
+            <img class="" src="./art/cosmic-drop-3d.jpg" alt="Cosmic Planet Drop 3D" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-pbr3d" data-badge="pbr3d"></span>
+              <span class="pill pill-age">0+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Cosmic Planet Drop 3D</h2>
+            </div>
+            <p class="card-desc" data-desc>Drop and merge 3D planets from Asteroid to blazing Sun with silky physics & juicy combos!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>Mouse / A-D aim · Space drop</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="cosmic-drop-3d">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/cosmic-drop-3d/?lang=en" data-direct="cosmic-drop-3d" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-slug="neon-bastion-td" data-group="coop" style="--accent:#00e5ff">
+          <div class="thumb-wrap" data-launch="neon-bastion-td">
+            <img class="" src="./art/neon-bastion-td.jpg" alt="Neon Bastion TD" loading="lazy" decoding="async" />
+            <div class="thumb-scrim"></div>
+            <div class="badge-row">
+              <span class="pill pill-td" data-badge="td"></span>
+              <span class="pill pill-age">6+</span>
+            </div>
+            <div class="hover-play" aria-hidden="true">
+              <span class="hover-play-ring">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2 class="card-title" data-title>Neon Bastion TD</h2>
+            </div>
+            <p class="card-desc" data-desc>Neon tower defense with 4 upgradable turrets, 3 sectors, 15 Dreadnought waves & EMP Blast!</p>
+            <div class="controls-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span data-controls>Click — build / upgrade · EMP blast</span>
+            </div>
+            <div class="card-actions">
+              <button class="play-btn" type="button" data-launch="neon-bastion-td">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+                <span data-i18n="playNow">Play Now</span>
+              </button>
+              <a class="direct-btn" href="./play/neon-bastion-td/?lang=en" data-direct="neon-bastion-td" aria-label="Open standalone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <span data-i18n="footerBrand">SmakGames Studio — Built for instant browser play</span>
+        <span data-i18n="footerMeta">No installs · No sign-in · Works on desktop, tablet &amp; mobile</span>
+      </footer>
+    </main>
+
+    <div class="player-overlay" id="player-overlay" role="dialog" aria-modal="true" aria-label="Game Player">
+      <div class="player-bar">
+        <div class="player-title-wrap">
+          <span class="player-dot" id="player-dot"></span>
+          <span class="player-title" id="player-title">Game</span>
+        </div>
+
+        <div class="switcher-strip" id="switcher-strip"></div>
+
+        <div class="player-actions">
+          <a class="icon-btn" id="player-direct" href="./" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M10 14 19 5"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>
+            <span class="btn-label" data-i18n="openTab">New Tab</span>
+          </a>
+          <button class="icon-btn" id="player-fullscreen" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            <span class="btn-label" data-i18n="fullscreen">Fullscreen</span>
+          </button>
+          <button class="icon-btn close-btn" id="player-close" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span class="btn-label" data-i18n="close">Close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-stage" id="player-stage">
+        <div class="player-loader" id="player-loader">
+          <div style="text-align:center">
+            <div class="spinner"></div>
+            <span data-i18n="loading">Loading game...</span>
+          </div>
+        </div>
+        <iframe
+          id="player-iframe"
+          class="player-iframe"
+          title="Active SmakGames Studio Game"
+          allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <script>
+      const GAMES = [{"slug":"ember-frost-coop","art":"./art/ember-frost-coop.jpg","playUrl":"./play/ember-frost-coop/","group":"coop","pixelArt":false,"accent":"#ff6b2b","badgeKey":"coop2p","ageRating":"0+","titles":{"ru":"Огонь и Лёд: Ко-оп","en":"Ember \u0026 Frost Co-op","tr":"Ateş ve Buz: Ko-op","es":"Fuego y Hielo: Co-op"},"taglines":{"ru":"Пиксельный кооп-платформер для двоих с одного экрана или соло через Tab!","en":"Handcrafted 16-bit co-op puzzle platformer for 2 players on one screen or solo!","tr":"Tek ekranda 2 kişilik veya Tab ile tek başına oynanan 16-bit piksel ko-op bulmaca platform oyunu!","es":"Plataformas de puzles cooperativo en 16-bit para 2 jugadores en una pantalla o solo con Tab."},"controlsShort":{"ru":"2P: WAD / Стрелки · 1P: Tab","en":"2P: WAD / Arrows · 1P: Tab","tr":"2P: WAD / Oklar · 1P: Tab","es":"2P: WAD / Flechas · 1P: Tab"},"controlsFull":{"ru":"- 2 игрока (1 клавиатура): Огонь — W A D, Лёд — ↑ ← →, перезапуск — R. · - 1 игрок (Соло): WASD или Стрелки, мгновенное переключение героя — Tab. · - Телефон / планшет: встроенные сенсорные кнопки внизу экрана (поддержка 1P и 2P).","en":"- 2 Players (1 Keyboard): Ember — W A D, Frost — ↑ ← →, quick reset — R. · - 1 Player Solo: WASD or Arrows, instant hero swap — Tab. · - Mobile / Tablet: On-screen tactile 1P \u0026 2P touch controls.","tr":"2 Oyuncu: Ateş W A D, Buz Oklar, R yeniden başlat. 1 Oyuncu: WASD/Oklar, Tab karakter değiştir. Mobilde dokunmatik tuşlar.","es":"2 Jugadores: Fuego W A D, Hielo Flechas, R reiniciar. 1 Jugador: WASD/Flechas, Tab cambiar héroe. Controles táctiles en móvil."}},{"slug":"pixel-duel-2p","art":"./art/pixel-duel-2p.jpg","playUrl":"./play/pixel-duel-2p/","group":"coop","pixelArt":false,"accent":"#facc15","badgeKey":"duel2p","ageRating":"6+","titles":{"ru":"Дуэль на Двоих: Хаос","en":"Pixel Duel Chaos 2P","tr":"İkili Piksel Düello 2P","es":"Duelo Píxel Caos 2P"},"taglines":{"ru":"Безумная пиксельная арена-дуэль на двоих (или против бота) с 8 пушками и slow-mo K.O.!","en":"Hilarious 16-bit 2-player couch-party arena with 6 wild maps, 8 crazy weapons \u0026 slow-mo K.O.!","tr":"6 çılgın harita, 8 silah ve ağır çekim K.O. içeren 16-bit 2 kişilik parti arenası (veya AI bot)!","es":"Arena de fiesta en 16-bit para 2 jugadores o contra IA, con 6 mapas, 8 armas locas y K.O. en cámara lenta."},"controlsShort":{"ru":"P1: WAD+F/G · P2: Стрелки+K/L","en":"P1: WAD+F/G · P2: Arrows+K/L","tr":"P1: WAD+F/G · P2: Oklar+K/L","es":"P1: WAD+F/G · P2: Flechas+K/L"},"controlsFull":{"ru":"- Игрок 1: W A D — движение/двойной прыжок, F (или S) — выстрел, G — рывок. · - Игрок 2: ↑ ← → — движение/двойной прыжок, K или Enter — выстрел, L/Shift — рывок. · - Режим 1P против Бота: WASD/Стрелки + Пробел/F — огонь, Shift/G — рывок. · - Телефон / планшет: сенсорное управление (1P и 2P).","en":"- Player 1: W A D move/double-jump, F/S shoot, G dash. · - Player 2: ↑ ← → move/double-jump, K/Enter shoot, L/Shift dash. · - 1P vs AI Bot: WASD/Arrows + Space/F shoot, Shift/G dash. · - Mobile / Tablet: Responsive 1P \u0026 2P split touch controls.","tr":"P1: W A D hareket, F/S ateş, G atılma. P2: Oklar hareket, K/Enter ateş, L/Shift atılma. Mobilde bölünmüş dokunmatik tuşlar.","es":"J1: W A D mover, F/S disparar, G impulso. J2: Flechas mover, K/Enter disparar, L/Shift impulso. Controles táctiles en móvil."}},{"slug":"craft-island-rush","art":"./art/craft-island-rush.jpg","playUrl":"./play/craft-island-rush/","group":"coop","pixelArt":false,"accent":"#4ade80","badgeKey":"idle","ageRating":"0+","titles":{"ru":"Остров Мастера","en":"Craft Island Rush","tr":"Usta Adası","es":"Isla del Maestro"},"taglines":{"ru":"Руби деревья, носи стопку за спиной, строй заводы, нанимай помощников и качай героя!","en":"Chop, mine, stack loot on your back, build factories, hire helper bots \u0026 conquer 5 islands!","tr":"Ağaç kes, maden kaz, sırtında yığın taşı, fabrikalar kur, yardımcı botlar al ve 5 adayı fethet!","es":"Tala árboles, extrae cristales, apila recursos, construye fábricas, contrata bots y conquista 5 islas."},"controlsShort":{"ru":"WASD / Мышь · 1 палец на телефоне","en":"WASD / Mouse · 1-finger touch","tr":"WASD / Fare · Tek parmak kontrol","es":"WASD / Ratón · 1 dedo en móvil"},"controlsFull":{"ru":"- ПК: WASD или Стрелки, либо зажми и веди мышкой в любую сторону (виртуальный джойстик). · - Телефон: управление одним пальцем в любой точке экрана. Рубка, добыча и стройка происходят автоматически при подходе!","en":"- Desktop: WASD / Arrows or click-and-drag anywhere. · - Mobile: Smooth 1-finger virtual joystick anywhere on screen. Chopping, mining, selling, and building trigger automatically!","tr":"Masaüstü: WASD / Oklar veya fareyle sürükle. Mobil: ekranın herhangi bir yerinde tek parmak sanal joystick.","es":"PC: WASD / Flechas o arrastra con el ratón. Móvil: joystick virtual de un dedo en cualquier parte de la pantalla."}},{"slug":"neon-drift-3d","art":"./art/neon-drift-3d.jpg","playUrl":"./play/neon-drift-3d/","group":"3d","pixelArt":false,"accent":"#00f5ff","badgeKey":"pbr3d","ageRating":"0+","titles":{"ru":"Неоновый Дрифт 3D","en":"Neon Drift Rush 3D","tr":"Neon Drift 3D","es":"Derrape Neón 3D"},"taglines":{"ru":"3D суперкары, HDR неон, мокрый асфальт Нео-Токио, дрифт ×10 и Нитро-смэш!","en":"Sculpted 3D supercars, HDR neon bloom, wet Tokyo skyway drifting \u0026 Burnout Nitro Smash!","tr":"6 özel 3D süper araba, HDR neon parlama, ıslak Tokyo otoyolu drifti ve Nitro Çarpışması!","es":"6 superdeportivos 3D, neón HDR, derrapes en autopistas mojadas de Tokio y Nitro Overdrive."},"controlsShort":{"ru":"A/D дрифт · Пробел нитро","en":"A/D drift · Space nitro","tr":"A/D drift · Boşluk nitro","es":"A/D derrape · Espacio nitro"},"controlsFull":{"ru":"- ПК: A / D или ← / → (или свайп мышью) — дрифт, Пробел / Shift — Нитро, Esc — пауза. · - Телефон: свайп влево/вправо в любой точке + кнопка НИТРО справа.","en":"- Desktop: A / D or ← / → (or mouse drag) to drift, Space / Shift for Nitro, Esc pause. · - Mobile: Drag left/right anywhere + glowing Nitro thumb button.","tr":"Masaüstü: A/D veya Oklar ile drift, Boşluk/Shift ile Nitro. Mobil: sağa/sola sürükle ve Nitro düğmesine bas.","es":"PC: A/D o Flechas para derrapar, Espacio/Shift para Nitro. Móvil: desliza a izquierda/derecha y pulsa el botón Nitro."}},{"slug":"void-hole-3d","art":"./art/void-hole-3d.jpg","playUrl":"./play/void-hole-3d/","group":"3d","pixelArt":false,"accent":"#a78bfa","badgeKey":"pbr3d","ageRating":"0+","titles":{"ru":"Чёрная Дыра 3D","en":"Void Hole 3D","tr":"Kara Delik 3D","es":"Agujero Negro 3D"},"taglines":{"ru":"Поглоти живой 3D мини-город: 24 едущие машины, 32 жителя, 276 объектов и ИИ-соперники!","en":"Swallow a living 3D miniature city — 24 moving cars, 32 citizens, skyscrapers \u0026 rival holes!","tr":"Canlı 3D minyatür şehri yut: 24 araç, 32 vatandaş, gökdelenler ve rakip kara delikler!","es":"Devora una ciudad 3D viva: 24 coches en movimiento, 32 ciudadanos, rascacielos y agujeros rivales."},"controlsShort":{"ru":"WASD / Мышь · 1 палец на телефоне","en":"WASD / Mouse · 1-finger touch","tr":"WASD / Fare · Tek parmak kontrol","es":"WASD / Ratón · 1 dedo en móvil"},"controlsFull":{"ru":"- ПК: WASD / Стрелки или зажми и веди мышью в любую сторону. · - Телефон: плавный 1-пальцевый виртуальный джойстик в любой точке экрана.","en":"- Desktop: WASD / Arrows or click-and-drag anywhere. · - Mobile: Smooth 1-finger floating virtual joystick anywhere on screen.","tr":"Masaüstü: WASD / Oklar veya fareyle sürükle. Mobil: ekranın herhangi bir yerinde tek parmak sanal joystick.","es":"PC: WASD / Flechas o arrastra con el ratón. Móvil: joystick virtual flotante de un dedo."}},{"slug":"cyber-survivor-3d","art":"./art/cyber-survivor-3d.jpg","playUrl":"./play/cyber-survivor-3d/","group":"3d","pixelArt":false,"accent":"#38bdf8","badgeKey":"pbr3d","ageRating":"6+","titles":{"ru":"Кибер-Арена 3D","en":"Cyber Survivor 3D","tr":"Siber Arena 3D","es":"Ciber Arena 3D"},"taglines":{"ru":"3D экшен-рогалик с HDR неоном: 4 меха, 6 видов 3D-оружия, босс Дредноут и карточки!","en":"HDR neon 3D roguelite survivor: 4 mecha heroes, 6 3D weapons, Dreadnought Boss \u0026 upgrade cards!","tr":"HDR neon 3D roguelite hayatta kalma: 4 mecha kahraman, 6 silah, Dreadnought bossu ve kartlar!","es":"Roguelite 3D de neón HDR: 4 mecas, 6 armas 3D, jefe Dreadnought y cartas de mejora."},"controlsShort":{"ru":"WASD · Пробел рывок (авто-огонь)","en":"WASD · Space dash (auto-fire)","tr":"WASD · Boşluk atılma (oto-ateş)","es":"WASD · Espacio impulso (auto-fuego)"},"controlsFull":{"ru":"- ПК: WASD / Стрелки — движение, Пробел — Энерго-рывок (неуязвимость). Стрельба автоматическая! · - Телефон: виртуальный джойстик одним пальцем + кнопка РЫВОК.","en":"- Desktop: WASD / Arrows to move, Space for Energy Dash (i-frames). Weapons auto-fire! · - Mobile: 1-thumb virtual joystick + dedicated Dash button.","tr":"Masaüstü: WASD / Oklar hareket, Boşluk enerji atılması. Silahlar otomatik ateş eder. Mobil: sanal joystick ve Atılma tuşu.","es":"PC: WASD / Flechas para mover, Espacio para impulso. Las armas disparan solas. Móvil: joystick virtual y botón de impulso."}},{"slug":"hexa-merge-rush","art":"./art/hexa-merge-rush.jpg","playUrl":"./play/hexa-merge-rush/","group":"3d","pixelArt":false,"accent":"#f472b6","badgeKey":"pbr3d","ageRating":"0+","titles":{"ru":"Гекса Слияние 3D","en":"Hexa Stack 3D","tr":"Hexa Yığın 3D","es":"Hexa Fusión 3D"},"taglines":{"ru":"Глянцевый 3D ASMR пазл с переворотом фишек на 180°, режимом ЖАР ×2 и 100 уровнями!","en":"Tactile 3D PBR ASMR hex puzzle with 180° tile flips, Fever ×2 mode, Rainbow Wilds \u0026 100 levels!","tr":"180° dönen taşlar, Ateş x2 modu, Gökkuşağı Joker ve 100 seviyeli 3D PBR ASMR altıgen bulmaca!","es":"Puzle hexagonal 3D PBR ASMR con giros de 180°, modo Fiebre x2, comodines arcoíris y 100 niveles."},"controlsShort":{"ru":"Перетаскивай стопки · H/S/R бустеры","en":"Drag stacks · H/S/R boosters","tr":"Yığınları sürükle · H/S/R güçlendirici","es":"Arrastra pilas · H/S/R mejoras"},"controlsFull":{"ru":"- ПК и Телефон: перетаскивай стопки мышью или пальцем (либо нажми на стопку → нажми на клетку). Клавиши 1/2/3, H (Молоток), S (Обмен), R (Обновить).","en":"- Desktop \u0026 Mobile: Drag-and-drop stacks or tap-to-place. Desktop hotkeys: 1/2/3, H (Hammer), S (Swap), R (Refresh).","tr":"Masaüstü ve Mobil: yığınları sürükle bırak veya dokunarak yerleştir. Kısayollar: 1/2/3, H (Çekiç), S (Takas), R (Yenile).","es":"PC y Móvil: arrastra pilas o toca para colocar. Atajos: 1/2/3, H (Martillo), S (Intercambio), R (Actualizar)."}},{"slug":"cosmic-drop-3d","art":"./art/cosmic-drop-3d.jpg","playUrl":"./play/cosmic-drop-3d/","group":"3d","pixelArt":false,"accent":"#a855f7","badgeKey":"pbr3d","ageRating":"0+","titles":{"ru":"Космический Сброс 3D","en":"Cosmic Planet Drop 3D","tr":"Kozmik Gezegen Düşüşü 3D","es":"Caída Cósmica 3D"},"taglines":{"ru":"Сбрасывай и соединяй 3D-планеты от Астероида до пылающего Солнца с физикой и комбо!","en":"Drop and merge 3D planets from Asteroid to blazing Sun with silky physics \u0026 juicy combos!","tr":"Asteroitten parlayan Güneş’e kadar 3D gezegenleri bırak, birleştir ve dev kombolar yakala!","es":"Suelta y fusiona planetas 3D desde Asteroide hasta el Sol brillante con físicas suaves y combos."},"controlsShort":{"ru":"Мышь / A-D прицел · Пробел сброс","en":"Mouse / A-D aim · Space drop","tr":"Fare / A-D nişan · Boşluk bırak","es":"Ratón / A-D apunta · Espacio suelta"},"controlsFull":{"ru":"- ПК: мышь или A / D (стрелки) — прицел, клик или Пробел — сбросить планету. · - Телефон / планшет: веди пальцем для прицеливания и отпусти для сброса!","en":"- Desktop: Mouse or A / D (Arrows) to aim, click or Space to drop a planet. · - Mobile / Tablet: Drag to aim the laser reticle and release to drop!","tr":"Masaüstü: Fare veya A/D ile nişan al, tıkla ya da Boşluk ile gezegeni bırak. Mobil: sürükleyip nişan al ve bırak.","es":"PC: Ratón o A/D para apuntar, clic o Espacio para soltar. Móvil: arrastra para apuntar y suelta para lanzar."}},{"slug":"neon-bastion-td","art":"./art/neon-bastion-td.jpg","playUrl":"./play/neon-bastion-td/","group":"coop","pixelArt":false,"accent":"#00e5ff","badgeKey":"td","ageRating":"6+","titles":{"ru":"Неоновый Бастион TD","en":"Neon Bastion TD","tr":"Neon Bastiyon TD","es":"Bastión Neón TD"},"taglines":{"ru":"Неоновая защита башен: 4 турели, 3 сектора, 15 волн с Дредноутами и ЭМИ-удар!","en":"Neon tower defense with 4 upgradable turrets, 3 sectors, 15 Dreadnought waves \u0026 EMP Blast!","tr":"4 kule sınıfı, 3 sektör, 15 dalga, Dreadnought bossları ve EMP saldırılı neon kule savunma!","es":"Defensa de torres de neón con 4 torretas, 3 sectores, 15 oleadas, jefes Dreadnought y pulso EMP."},"controlsShort":{"ru":"Клик — строить / качать · ЭМИ-удар","en":"Click — build / upgrade · EMP blast","tr":"Tıkla — kur / geliştir · EMP şoku","es":"Clic — construye / mejora · Pulso EMP"},"controlsFull":{"ru":"- ПК: клик по платформе строит или улучшает турель, клавиши выбора башни и кнопка ЭМИ-УДАР для оглушения врагов. · - Телефон / планшет: удобное сенсорное строительство и прокачка в 1 касание.","en":"- Desktop: Click any glowing pad to build or upgrade a turret, launch waves early for bonus credits, and fire EMP Blast to stun enemy swarms. · - Mobile / Tablet: Smooth 1-tap tactical placement and instant upgrade panels.","tr":"Masaüstü ve Mobil: parlayan platformlara dokunarak kule kur veya geliştir, dalgaları erken çağır ve EMP kullan.","es":"PC y Móvil: toca cualquier plataforma brillante para construir o mejorar torretas, llama oleadas y activa el EMP."}}];
+
+      const I18N = {
+        ru: {
+          pageTitle: 'SmakGames Studio — 9 бесплатных браузерных игр',
+          subtitle: '9 мгновенных HTML5-игр · 3D PBR, TD и 16-бит пиксель-арт',
+          filterAll: 'Все (9)',
+          filter3d: '3D-игры (5)',
+          filterCoop: 'Аркады, Ко-оп и TD (4)',
+          heroTitle: 'Нажми на любую игру — запуск сразу на весь экран',
+          heroDesc: 'Авторские WebGL 3D-арены, неоновый tower defense, дуэли на двоих и залипательные ASMR-пазлы — без загрузок, на ПК и телефоне.',
+          pillInstant: 'Мгновенный запуск',
+          pillMobile: 'ПК и Телефон',
+          pillLangs: '4 языка',
+          playNow: 'Играть',
+          openTab: 'Отдельно',
+          fullscreen: 'Полный экран',
+          close: 'Закрыть',
+          loading: 'Загружаем игру...',
+          footerBrand: 'SmakGames Studio — играйте прямо в браузере',
+          footerMeta: 'Без установок · Без регистрации · ПК, планшет и смартфон',
+          badges: {
+            pbr3d: '3D PBR',
+            coop2p: '2P Ко-оп',
+            duel2p: '2P Дуэль',
+            idle: 'Аркада',
+            td: 'Tower Defense'
+          }
+        },
+        en: {
+          pageTitle: 'SmakGames Studio — Play 9 Free Browser Games',
+          subtitle: '9 Instant HTML5 Browser Games · 3D PBR, TD & 16-Bit Pixel',
+          filterAll: 'All (9)',
+          filter3d: '3D Games (5)',
+          filterCoop: 'Arcade, Co-op & TD (4)',
+          heroTitle: 'Click any game to play instantly in fullscreen',
+          heroDesc: 'Handcrafted WebGL 3D arenas, neon tower defense, couch 2-player classics, and relaxing ASMR puzzles — desktop and mobile ready.',
+          pillInstant: 'Instant Launch',
+          pillMobile: 'PC & Mobile',
+          pillLangs: '4 Languages',
+          playNow: 'Play Now',
+          openTab: 'New Tab',
+          fullscreen: 'Fullscreen',
+          close: 'Close',
+          loading: 'Loading game...',
+          footerBrand: 'SmakGames Studio — Built for instant browser play',
+          footerMeta: 'No installs · No sign-in · Works on desktop, tablet & mobile',
+          badges: {
+            pbr3d: '3D PBR',
+            coop2p: '2P Co-op',
+            duel2p: '2P Duel',
+            idle: 'Arcade Idle',
+            td: 'Tower Defense'
+          }
+        },
+        tr: {
+          pageTitle: 'SmakGames Studio — 9 Ücretsiz Tarayıcı Oyunu',
+          subtitle: '9 Anında HTML5 Oyun · 3D PBR, TD ve 16-Bit Piksel',
+          filterAll: 'Tümü (9)',
+          filter3d: '3D Oyunlar (5)',
+          filterCoop: 'Arcade, Ko-op ve TD (4)',
+          heroTitle: 'Tam ekranda anında oynamak için herhangi bir oyuna tıkla',
+          heroDesc: 'Özel WebGL 3D arenalar, neon kule savunma, 2 kişilik düellolar ve rahatlatıcı ASMR bulmacalar — bilgisayar ve mobilde hazır.',
+          pillInstant: 'Anında Başla',
+          pillMobile: 'PC ve Mobil',
+          pillLangs: '4 Dil',
+          playNow: 'Oyna',
+          openTab: 'Yeni Sekme',
+          fullscreen: 'Tam Ekran',
+          close: 'Kapat',
+          loading: 'Oyun yükleniyor...',
+          footerBrand: 'SmakGames Studio — tarayıcıda anında oyun keyfi',
+          footerMeta: 'Kurulum yok · Kayıt yok · PC, tablet ve telefonda çalışır',
+          badges: {
+            pbr3d: '3D PBR',
+            coop2p: '2P Ko-op',
+            duel2p: '2P Düello',
+            idle: 'Arcade',
+            td: 'Tower Defense'
+          }
+        },
+        es: {
+          pageTitle: 'SmakGames Studio — 9 Juegos Gratis en Navegador',
+          subtitle: '9 Juegos HTML5 Instantáneos · 3D PBR, TD y Píxel 16-Bit',
+          filterAll: 'Todos (9)',
+          filter3d: 'Juegos 3D (5)',
+          filterCoop: 'Arcade, Co-op y TD (4)',
+          heroTitle: 'Haz clic en cualquier juego para jugar al instante en pantalla completa',
+          heroDesc: 'Arenas 3D WebGL, defensa de torres neón, duelos locales para 2 jugadores y puzles ASMR — listos para PC y móvil.',
+          pillInstant: 'Inicio Rápido',
+          pillMobile: 'PC y Móvil',
+          pillLangs: '4 Idiomas',
+          playNow: 'Jugar',
+          openTab: 'Nueva Pestaña',
+          fullscreen: 'Pantalla Completa',
+          close: 'Cerrar',
+          loading: 'Cargando juego...',
+          footerBrand: 'SmakGames Studio — juega al instante en tu navegador',
+          footerMeta: 'Sin descargas · Sin registro · Funciona en PC, tablet y móvil',
+          badges: {
+            pbr3d: '3D PBR',
+            coop2p: '2P Co-op',
+            duel2p: '2P Duelo',
+            idle: 'Arcade',
+            td: 'Tower Defense'
+          }
+        }
+      };
+
+      function detectInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('lang') || '').toLowerCase();
+        if (I18N[q]) return q;
+        try {
+          const saved = (localStorage.getItem('smakgames_lang') || '').toLowerCase();
+          if (I18N[saved]) return saved;
+        } catch {}
+        const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        if (I18N[nav]) return nav;
+        return 'en';
+      }
+
+      let activeLang = detectInitialLang();
+      let activeFilter = 'all';
+      let activeSlug = null;
+
+      const overlay = document.getElementById('player-overlay');
+      const iframe = document.getElementById('player-iframe');
+      const loader = document.getElementById('player-loader');
+      const playerTitle = document.getElementById('player-title');
+      const playerDot = document.getElementById('player-dot');
+      const playerDirect = document.getElementById('player-direct');
+      const playerStage = document.getElementById('player-stage');
+      const switcherStrip = document.getElementById('switcher-strip');
+
+      function applyLanguage(lang) {
+        activeLang = I18N[lang] ? lang : 'en';
+        document.documentElement.lang = activeLang;
+        try { localStorage.setItem('smakgames_lang', activeLang); } catch {}
+        const dict = I18N[activeLang];
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === activeLang);
+        });
+
+        GAMES.forEach((g) => {
+          const card = document.querySelector(`.card[data-slug="${g.slug}"]`);
+          if (!card) return;
+          const titleEl = card.querySelector('[data-title]');
+          const descEl = card.querySelector('[data-desc]');
+          const ctrlEl = card.querySelector('[data-controls]');
+          const badgeEl = card.querySelector('[data-badge]');
+          const directEl = card.querySelector('[data-direct]');
+          if (titleEl) titleEl.textContent = g.titles[activeLang] || g.titles.en;
+          if (descEl) descEl.textContent = g.taglines[activeLang] || g.taglines.en;
+          if (ctrlEl) {
+            ctrlEl.textContent = g.controlsShort[activeLang] || g.controlsShort.en;
+            ctrlEl.title = g.controlsFull[activeLang] || g.controlsFull.en;
+          }
+          if (badgeEl) badgeEl.textContent = dict.badges[g.badgeKey] || g.badgeKey;
+          if (directEl) directEl.href = `${g.playUrl}?lang=${activeLang}`;
+        });
+
+        renderSwitcher();
+        if (activeSlug) {
+          const active = GAMES.find((x) => x.slug === activeSlug);
+          if (active) {
+            playerTitle.textContent = active.titles[activeLang] || active.titles.en;
+            playerDirect.href = `${active.playUrl}?lang=${activeLang}`;
+          }
+        }
+      }
+
+      function applyFilter(filter) {
+        activeFilter = filter;
+        const gridEl = document.getElementById('games-grid');
+        if (gridEl) {
+          gridEl.classList.remove('filter-all', 'filter-3d', 'filter-coop');
+          gridEl.classList.add('filter-' + activeFilter);
+        }
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === activeFilter);
+        });
+        document.querySelectorAll('.card[data-group]').forEach((card) => {
+          const group = card.getAttribute('data-group');
+          const show = activeFilter === 'all' || group === activeFilter;
+          card.classList.toggle('hidden', !show);
+        });
+      }
+
+      function renderSwitcher() {
+        switcherStrip.innerHTML = '';
+        GAMES.forEach((g) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'switch-pill' + (g.slug === activeSlug ? ' active' : '');
+          btn.textContent = g.titles[activeLang] || g.titles.en;
+          btn.addEventListener('click', () => launchGame(g.slug));
+          switcherStrip.appendChild(btn);
+        });
+      }
+
+      function launchGame(slug) {
+        const game = GAMES.find((g) => g.slug === slug);
+        if (!game) return;
+        activeSlug = game.slug;
+        const targetUrl = `${game.playUrl}?lang=${activeLang}`;
+
+        playerTitle.textContent = game.titles[activeLang] || game.titles.en;
+        playerDot.style.background = game.accent;
+        playerDirect.href = targetUrl;
+        loader.classList.remove('hidden');
+        overlay.classList.add('open');
+        document.body.classList.add('player-open');
+        renderSwitcher();
+
+        iframe.src = targetUrl;
+      }
+
+      function closePlayer() {
+        activeSlug = null;
+        overlay.classList.remove('open');
+        document.body.classList.remove('player-open');
+        iframe.src = 'about:blank';
+        loader.classList.remove('hidden');
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      iframe.addEventListener('load', () => {
+        if (activeSlug) {
+          loader.classList.add('hidden');
+          try { iframe.contentWindow && iframe.contentWindow.focus(); } catch {}
+        }
+      });
+
+      document.querySelectorAll('[data-launch]').forEach((el) => {
+        el.addEventListener('click', () => launchGame(el.getAttribute('data-launch')));
+      });
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter')));
+      });
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
+
+      document.getElementById('player-close').addEventListener('click', closePlayer);
+      document.getElementById('player-fullscreen').addEventListener('click', () => {
+        const el = playerStage;
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (el.requestFullscreen) {
+          el.requestFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && activeSlug && !document.fullscreenElement) {
+          closePlayer();
+        }
+      });
+
+      applyLanguage(activeLang);
+
+      // Deep-link support: ?game=<slug>
+      const urlGame = new URLSearchParams(window.location.search).get('game');
+      if (urlGame && GAMES.some((g) => g.slug === urlGame)) {
+        launchGame(urlGame);
+      }
+    </script>
+  </body>
+</html>
